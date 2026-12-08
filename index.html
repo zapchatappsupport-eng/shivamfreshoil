@@ -593,6 +593,7 @@ body{overflow-anchor:none}
   var SUPPORT_PHONE='919163294418';
   /* nothing is saved on the phone or in the browser */
   function sv(){}
+  window.SHOP={bal:function(){return balance},set:function(n){balance=n;syncBal()}};
   function fitBal(){var l=inr(balance).length;balEl.style.fontSize=l>11?'13px':l>8?'15px':''}
   function syncBal(){var t0=performance.now(),a=from,b=balance;from=balance;fitBal();(function f(t){var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);balEl.textContent=inr(Math.round(a+(b-a)*e));if(p<1)requestAnimationFrame(f)})(t0)}
   function fdate(ts){var d=new Date(ts);return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}
@@ -1081,6 +1082,16 @@ W.addEventListener('click',function(e){
 .g-q.lm{box-shadow:inset 0 0 0 100px rgba(30,158,74,.25)}.g-q.sel{background:#7EE08F!important}
 .g-q.h::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(30,158,74,.7)}.g-q.h.cap::after{width:86%;height:86%;background:none;border:3px solid rgba(224,56,45,.8)}
 .pw{color:#fff;text-shadow:0 0 2px #3A2A00,0 0 2px #3A2A00,0 0 1px #3A2A00}.pb{color:#2a1d00}
+.g-q svg{width:88%;height:88%;display:block;pointer-events:none}
+.g-in{width:100%;box-sizing:border-box;font-size:18px;font-weight:700;padding:10px 12px;border-radius:14px;border:2px solid var(--gold);margin:2px 0 8px;background:#fff;color:var(--ink)}
+.g-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.g-chip{padding:5px 12px;border-radius:999px;background:var(--cream);border:2px solid var(--line);font-weight:700;color:var(--ink);font-size:14px}.g-chip:active{transform:scale(.95)}
+.g-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px dashed var(--line)}.g-row b{flex:1;font-size:15px}.g-row small{display:block;color:#7a5d00;font-weight:600}
+.g-sb{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:18px;line-height:1;padding:0;flex:none}.g-sb:active{transform:scale(.92)}
+.g-q2{min-width:22px;text-align:center;font-weight:800}
+.g-tot{display:flex;justify-content:space-between;font-weight:800;padding:10px 0 8px;font-size:16px}
+.g-ok{width:100%;padding:11px;border-radius:14px;font-size:16px;margin-top:4px}.g-ok:disabled{opacity:.5}
+.g-done{color:#1E9E4A!important}.g-bad{color:#C0392B!important}
 .ai-bar{flex:none;display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#fff}.ai-bar input{flex:1;min-width:0;font-size:16px;padding:12px;border-radius:22px;border:2px solid var(--gold)}
 .ai-bar .chb{transition:opacity .15s,transform .15s}.ai-bar .chb:disabled{opacity:.5}.ai-bar .chb:active{transform:scale(.95)}
 .ai-sov{position:absolute;inset:0;background:rgba(58,42,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:3;touch-action:none}.ai-sov.on{opacity:1;pointer-events:auto}
@@ -1150,7 +1161,7 @@ function addMsg(role,text){var e=list.querySelector('.ai-empty');if(e)e.remove()
   else d.textContent=text;
   list.appendChild(d);list.scrollTop=list.scrollHeight;return {el:d,body:body}}
 function renderList(){list.textContent='';var c=cur();
-  if(!c.length){var e=document.createElement('div');e.className='ai-empty';e.innerHTML='Kuch bhi poocho 👋<br><small>“tic tac toe khelo” ya “chess khelo” bolke game bhi khel sakte ho</small>';list.appendChild(e);return}
+  if(!c.length){var e=document.createElement('div');e.className='ai-empty';e.innerHTML='Kuch bhi poocho 👋<br><small>Game khelo, cash add karo ya oil order karo — bas apni bhasha me bolo</small>';list.appendChild(e);return}
   list.style.scrollBehavior='auto';c.forEach(function(m){addMsg(m.role,m.content)});list.scrollTop=list.scrollHeight;list.style.scrollBehavior=''}
 function renderConvs(){convs.textContent='';groups().forEach(function(g){var b=document.createElement('button');b.type='button';b.className='ai-cv'+(g.cid===cid?' on':'');b.textContent=titleOf(g.ms);
   b.addEventListener('click',function(){switchTo(g.cid)});convs.appendChild(b)})}
@@ -1186,6 +1197,13 @@ function startTTT(c){
   function tap(i){if(over||b[i])return;b[i]='X';if(!fin()){ai();fin()}paint();list.scrollTop=list.scrollHeight}
   function reset(){b=Array(9).fill('');over=false;st.textContent='Aapki baari (❌)';paint()}
   el.querySelector('.g-re').addEventListener('click',reset);reset()}
+var SH={p:'<circle cx="22" cy="13" r="6"/><path d="M17 19h10l-2 4c1 6 4 8 6 12H13c2-4 5-6 6-12z"/>',
+r:'<path d="M11 8h5v4h4V8h5v4h4V8h5v10l-4 3v11l3 3H12l3-3V21l-4-3z"/>',
+n:'<path d="M14 35c0-9 8-10 8-16l-8 5-5-4 9-11 3-1V4l5 5c8 3 10 14 7 26z"/><circle cx="21" cy="14" r="1.5"/>',
+b:'<circle cx="22" cy="6" r="3"/><path d="M22 9c12 9 9 17 3 20l5 6H14l5-6c-6-3-9-11 3-20z"/><path d="M22 15v8M18 19h8"/>',
+q:'<path d="M12 35l1-8-6-17 9 9 2-13 4 12 4-12 2 13 9-9-6 17 1 8z"/>',
+k:'<path d="M20 3h4v4h4v4h-4v5h-4v-5h-4V7h4zM13 35l1-7C2 19 13 11 22 18c9-7 20 1 8 10l1 7z"/>'};
+function pcs(c,t){return '<svg viewBox="0 0 44 44" fill="'+(c==='w'?'#fff':'#3A2A00')+'" stroke="'+(c==='w'?'#3A2A00':'#FFE58A')+'" stroke-width="2" stroke-linejoin="round">'+SH[t]+'<path d="M10 35h24v5H10z"/></svg>'}
 function startChess(c){
   if(!window.Chess){var m=addMsg('assistant','');m.body.textContent='Chess load nahi hua. Internet check karke page refresh karo.';return}
   var el=gameBubble(),g,sel,last,over,think;
@@ -1195,7 +1213,7 @@ function startChess(c){
   function paint(){var B=g.board(),hs={},h='',r,f,msv=sel?g.moves({square:sel,verbose:true}):[];msv.forEach(function(m){hs[m.to]=1});
     for(r=0;r<8;r++)for(f=0;f<8;f++){var sq='abcdefgh'[f]+(8-r),p=B[r][f],cl='g-q'+((r+f)%2?' d':'');
       if(sq===sel)cl+=' sel';if(last&&(sq===last[0]||sq===last[1]))cl+=' lm';if(hs[sq])cl+=' h'+(p?' cap':'');
-      h+='<button type="button" class="'+cl+'" data-s="'+sq+'">'+(p?'<span class="'+(p.color==='w'?'pw':'pb')+'">'+G[p.type]+'</span>':'')+'</button>'}
+      h+='<button type="button" class="'+cl+'" data-s="'+sq+'">'+(p?pcs(p.color,p.type):'')+'</button>'}
     bd.innerHTML=h;var s=status();st.textContent=s||(think?'AI soch raha hai… 🤔':'Aapki baari (white)'+(g.in_check()?' — Check!':''))}
   function ev(){var B=g.board(),s=0,r,f;for(r=0;r<8;r++)for(f=0;f<8;f++){var p=B[r][f];if(!p)continue;var v=V[p.type];if(p.type!=='k')v+=(7-Math.abs(3.5-f)-Math.abs(3.5-r))*4;s+=p.color==='b'?v:-v}return s}
   function search(d,al,be,mx){if(g.in_checkmate())return mx?-99999-d:99999+d;if(d===0||g.game_over())return ev();
@@ -1213,29 +1231,76 @@ function startChess(c){
   bd.addEventListener('click',function(e){var q=e.target.closest('.g-q');if(q)tap(q.dataset.s)});
   function reset(){g=new Chess();sel=null;last=null;over=false;think=false;paint()}
   el.querySelector('.g-re').addEventListener('click',reset);reset()}
+
+/* ---------- cash + order cards inside the chat ---------- */
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
+function shopBal(){return window.SHOP?SHOP.bal():0}
+function startCash(c,amt){
+  var el=gameBubble(),n=Math.min(999999999,Math.max(0,Math.floor(amt)||0)),fin=false;
+  el.innerHTML='<div class="g-top"><span>💰 Add Cash</span></div><div class="g-st"></div><input class="g-in" type="number" inputmode="numeric" min="1" placeholder="Amount ₹"><div class="g-chips"><button type="button" class="g-chip" data-a="100">+₹100</button><button type="button" class="g-chip" data-a="500">+₹500</button><button type="button" class="g-chip" data-a="1000">+₹1000</button><button type="button" class="g-chip" data-a="2000">+₹2000</button></div><button type="button" class="chb on g-ok"></button>';
+  var st=el.querySelector('.g-st'),inp=el.querySelector('.g-in'),ok=el.querySelector('.g-ok');
+  function upd(){n=Math.min(999999999,Math.max(0,Math.floor(+inp.value)||0));ok.disabled=fin||!n;ok.textContent=n?'Confirm · Add '+inr(n):'Enter amount'}
+  inp.value=n||'';st.textContent='Wallet balance: '+inr(shopBal());
+  inp.addEventListener('input',upd);
+  Array.prototype.forEach.call(el.querySelectorAll('.g-chip'),function(b){b.addEventListener('click',function(){if(fin)return;inp.value=Math.min(999999999,(n||0)+ +b.dataset.a);upd()})});
+  ok.addEventListener('click',function(){if(fin||!n)return;fin=true;ok.disabled=true;ok.textContent='Adding…';var a=n;
+    SDB.addCash(a,'AI Chat').then(function(nb){if(window.SHOP)SHOP.set(nb);inp.disabled=true;
+      el.querySelectorAll('.g-chip').forEach(function(b){b.disabled=true});
+      st.className='g-st g-done';st.textContent='✅ '+inr(a)+' added! Balance: '+inr(nb);ok.style.display='none';
+      note(c,'Cash added: '+inr(a)+'. Wallet balance is now '+inr(nb)+'.');list.scrollTop=list.scrollHeight})
+    .catch(function(){fin=false;st.className='g-st g-bad';st.textContent='Cash add nahi hua. Internet check karke dobara dabao.';upd()})});
+  upd();list.scrollTop=list.scrollHeight}
+var PACKS=[{k:'small',n:'Small Oil Pack',p:30},{k:'medium',n:'Medium Oil Pack',p:60},{k:'big',n:'Big Oil Pack',p:100}];
+function startOrder(c,spec){
+  var el=gameBubble(),q={small:0,medium:0,big:0},fin=false;
+  (spec||'').split(',').forEach(function(x){var a=x.split('=');if(a.length===2&&a[0].toLowerCase() in q)q[a[0].toLowerCase()]=Math.min(20,Math.max(0,parseInt(a[1],10)||0))});
+  el.innerHTML='<div class="g-top"><span>🛒 Your Order</span></div><div class="g-st"></div>'+PACKS.map(function(p){return '<div class="g-row"><b>'+p.n+'<small>'+inr(p.p)+' each</small></b><button type="button" class="g-sb" data-k="'+p.k+'" data-d="-1">−</button><span class="g-q2" id="gq_'+p.k+'"></span><button type="button" class="g-sb" data-k="'+p.k+'" data-d="1">+</button></div>'}).join('')+'<div class="g-tot"><span>Total</span><span class="g-t"></span></div><button type="button" class="chb on g-ok"></button><button type="button" class="chb g-ok g-cash" style="display:none"></button>';
+  var st=el.querySelector('.g-st'),ok=el.querySelector('.g-ok'),cash=el.querySelector('.g-cash'),tt=el.querySelector('.g-t');
+  function tot(){var t=0,k=0;PACKS.forEach(function(p){t+=q[p.k]*p.p;k+=q[p.k]});return{t:t,k:k}}
+  function upd(){var s=tot();PACKS.forEach(function(p){el.querySelector('#gq_'+p.k).textContent=q[p.k]});tt.textContent=inr(s.t);
+    ok.disabled=fin||!s.k;ok.textContent=s.k?'Confirm Order · '+inr(s.t):'Add something to cart';
+    var need=s.t-shopBal();if(!fin&&s.k&&need>0){st.className='g-st g-bad';st.textContent='Wallet '+inr(shopBal())+' — '+inr(need)+' aur chahiye.';cash.style.display='';cash.textContent='Add '+inr(need)+' cash';cash.dataset.n=need}
+    else{if(!fin){st.className='g-st';st.textContent='Wallet balance: '+inr(shopBal())}cash.style.display='none'}}
+  el.addEventListener('click',function(e){var b=e.target.closest('.g-sb');if(!b||fin)return;var k=b.dataset.k;q[k]=Math.min(20,Math.max(0,q[k]+ +b.dataset.d));upd()});
+  cash.addEventListener('click',function(){startCash(c,+cash.dataset.n)});
+  ok.addEventListener('click',function(){var s=tot();if(fin||!s.k)return;
+    if(shopBal()<s.t){upd();return}
+    fin=true;ok.disabled=true;ok.textContent='Placing order…';cash.style.display='none';
+    var its=PACKS.filter(function(p){return q[p.k]}).map(function(p){return {n:p.n,q:q[p.k],p:p.p}}),bn='SD'+(Math.floor(Math.random()*900000)+100000);
+    SDB.order({bn:bn,items:its,c:s.k,t:s.t}).then(function(nb){if(window.SHOP)SHOP.set(nb);
+      el.querySelectorAll('.g-sb').forEach(function(b){b.disabled=true});
+      st.className='g-st g-done';st.textContent='✅ Order placed! Bill #'+bn+'. Shivam will automatically track you and deliver your order.';ok.style.display='none';
+      note(c,'Order placed: '+its.map(function(x){return x.q+' × '+x.n}).join(', ')+', total '+inr(s.t)+', bill #'+bn+'. Wallet balance is now '+inr(nb)+'.');list.scrollTop=list.scrollHeight})
+    .catch(function(e){fin=false;if(e&&e.message==='insufficient'){upd()}else{st.className='g-st g-bad';st.textContent='Order nahi hua. Internet check karke dobara dabao.';upd()}})});
+  upd();list.scrollTop=list.scrollHeight}
+function runAction(c,t){var p=String(t).split(':'),k=p[0].toUpperCase(),a=p.slice(1).join(':');
+  if(k==='GAME'){if(a==='chess')startChess(c);else if(a==='ttt')startTTT(c)}
+  else if(k==='ADD_CASH')startCash(c,parseInt(a,10)||0);
+  else if(k==='ORDER')startOrder(c,a)}
 /* ---------- sending ---------- */
 async function send(){
   var text=inp.value.trim();if(!text||busy||!who)return;
   var gi=gameIntent(text);
   if(gi){var mc=cid,um={role:'user',content:text,cid:mc,ts:Date.now()};all.push(um);addMsg('user',text);SDB.chatAdd(um).catch(function(){});inp.value='';inp.focus();if(gi==='ttt')startTTT(mc);else startChess(mc);return}
-  busy=true;$('aiSend').disabled=true;var s=session,c=cid,out='',buf='',pend=false;inp.value='';inp.focus();
+  busy=true;$('aiSend').disabled=true;var s=session,c=cid,out='',buf='',pend=false,acts=[];inp.value='';inp.focus();
   var mine={role:'user',content:text,cid:c,ts:Date.now()};all.push(mine);addMsg('user',text);SDB.chatAdd(mine).catch(function(){});
   var m=addMsg('assistant',''),el=m.body,dot=document.createElement('span');dot.className='ai-dot';dot.setAttribute('aria-label','Thinking');el.appendChild(dot);
   function paint(){pend=false;if(s!==session)return;var low=list.scrollHeight-list.scrollTop-list.clientHeight<80;el.innerHTML=md(out);if(low){list.style.scrollBehavior='auto';list.scrollTop=list.scrollHeight;list.style.scrollBehavior=''}}
   try{
     abort=new AbortController();
     var hist=all.filter(function(x){return x.cid===c}).slice(-20).map(function(x){return {role:x.role,content:x.content}});
-    var r=await fetch('/api/chat',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+await SDB.token()},body:JSON.stringify({messages:hist})});
+    var r=await fetch('/api/chat',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+await SDB.token()},body:JSON.stringify({messages:hist,balance:shopBal(),name:who})});
     if(!r.ok)throw new Error(r.status===401?'Dobara login karo':'Error '+r.status);
     var rd=r.body.getReader(),dec=new TextDecoder();
     for(;;){var ch=await rd.read();if(ch.done||s!==session)break;buf+=dec.decode(ch.value,{stream:true});var lines=buf.split('\n');buf=lines.pop();
       for(var i=0;i<lines.length;i++){var l=lines[i];if(l.indexOf('data:')!==0)continue;var j;try{j=JSON.parse(l.slice(5))}catch(e){continue}
         if(j.error)throw new Error(j.error);
+        if(j.action){acts.push(j.action);continue}
         var d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
         if(d){out+=d;if(!pend){pend=true;requestAnimationFrame(paint)}}}}
     paint();
-    if(!out)throw new Error('Jawab nahi aaya');
-    if(s===session){var a={role:'assistant',content:out,cid:c,ts:Date.now()};all.push(a);SDB.chatAdd(a).catch(function(){});addCopy(m.el,function(){return out})}
+    if(!out&&!acts.length)throw new Error('Jawab nahi aaya');
+    if(s===session){if(out){var a={role:'assistant',content:out,cid:c,ts:Date.now()};all.push(a);SDB.chatAdd(a).catch(function(){});addCopy(m.el,function(){return out})}else m.el.remove();acts.slice(0,2).forEach(function(t){runAction(c,t)})}
   }catch(e){if(s===session){el.innerHTML=(out?md(out):'')+'<p class="ai-err">⚠ '+esc(e.message)+'. Dobara bhejo.</p>';if(out)addCopy(m.el,function(){return out})}}
   if(s===session){busy=false;$('aiSend').disabled=false}}
 $('aiSend').addEventListener('click',send);
