@@ -318,7 +318,7 @@ body{overflow-anchor:none}
 </div>
 <div class="dr-ov" id="drOv"></div>
 <aside class="drawer" id="drawer" aria-label="Menu"><h3>Menu</h3>
-<button class="mi" id="chessBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="#3A2A00"><path d="M10 2h4v2h2l-2 4 3 3-3 2 2 6H8l2-6-3-2 3-3-2-4h2zM6 20h12v2H6z"/></svg></span>Play Chess</button><button class="mi" id="histBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Game History</button><button class="mi" id="tttBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>Tic Tac Toe</button><button class="mi" type="button" data-pg="orders"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Orders History</button>
+<button class="mi" id="chessBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="#3A2A00"><path d="M10 2h4v2h2l-2 4 3 3-3 2 2 6H8l2-6-3-2 3-3-2-4h2zM6 20h12v2H6z"/></svg></span>Play Chess</button><button class="mi" id="fightBtn" type="button"><span class="ic">🥊</span>Fight Game</button><button class="mi" id="histBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Game History</button><button class="mi" id="tttBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>Tic Tac Toe</button><button class="mi" type="button" data-pg="orders"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Orders History</button>
 <button class="mi" type="button" data-pg="pays"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15.5h2"/></svg></span>Payment History</button>
 <button class="mi" type="button" data-pg="help"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></span>Customer Support</button><button class="mi" type="button" data-pg="pw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span>Change Password</button><div class="who" id="who"></div><button class="mi" id="logout" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg></span>Logout</button></aside>
 <div class="pg" id="pg"><div class="pg-top"><button class="pgb" id="pgBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="pgTitle"></h3></div><div id="pgBody"></div></div>
@@ -1047,6 +1047,90 @@ W.addEventListener('click',function(e){
 });
 })();
 </script>
+<!-- ===== fight game + AI chat ===== -->
+<style>
+.ff-cv{width:100%;border:3px solid var(--gold2);border-radius:14px;background:#FFF3C4;display:block}
+.ff-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ff-pad button{height:58px;touch-action:none}
+.ai-fab{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;z-index:45;background:linear-gradient(180deg,#FFD94D,var(--gold));color:var(--ink);font-weight:800;font-size:19px;box-shadow:0 4px 14px rgba(58,42,0,.35);display:none}
+.ai-box{position:fixed;inset:0;height:100dvh;z-index:70;max-width:480px;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility .3s}.ai-box.on{transform:none;visibility:visible}
+.ai-box .pg-top{position:static}.ai-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ai-m{max-width:85%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:2px solid var(--line);color:var(--ink);align-self:flex-start;animation:aiin .2s ease-out}.ai-m.user{align-self:flex-end;background:#FFE58A}
+@keyframes aiin{from{opacity:0;transform:translateY(8px)}}
+.ai-dot{display:block;width:20px;height:20px;margin:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE98A,var(--gold));box-shadow:0 0 0 0 rgba(245,183,0,.55);animation:aip 1s ease-in-out infinite}@keyframes aip{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(245,183,0,.55)}60%{transform:scale(1);box-shadow:0 0 0 10px rgba(245,183,0,0)}100%{transform:scale(.6);box-shadow:0 0 0 0 rgba(245,183,0,0)}}.ai-bar .chb{transition:opacity .15s,transform .15s}.ai-bar .chb:disabled{opacity:.5}.ai-bar .chb:active{transform:scale(.95)}.ai-list{scroll-behavior:smooth}
+.ai-bar{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#fff}.ai-bar input{flex:1;min-width:0;font-size:16px;padding:12px;border-radius:22px;border:2px solid var(--gold)}
+</style>
+<div class="pg chx" id="ffx"><div class="pg-top"><button class="pgb" id="ffBack" type="button" aria-label="Back">&#8249;</button><h3>Fight Game</h3></div><div class="chw">
+<canvas class="ff-cv" id="ffCv" width="360" height="260"></canvas>
+<div class="ff-pad"><button type="button" class="chb" data-f="l">◀ Left</button><button type="button" class="chb" data-f="block">🛡 Block</button><button type="button" class="chb" data-f="r">Right ▶</button><button type="button" class="chb" data-f="punch">👊 Punch</button><button type="button" class="chb" data-f="new">Restart</button><button type="button" class="chb" data-f="kick">🦵 Kick</button></div></div></div>
+<button class="ai-fab" id="aiFab" type="button" aria-label="Open AI chat">AI</button>
+<div class="ai-box" id="aiBox" role="dialog" aria-label="AI chat"><div class="pg-top"><button class="pgb" id="aiBack" type="button" aria-label="Back">&#8249;</button><h3>AI Chat</h3></div><div class="ai-list" id="aiList"></div><div class="ai-bar"><input id="aiIn" placeholder="Message likho…" autocomplete="off" maxlength="2000"><button class="chb on" id="aiSend" type="button">Send</button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* ---------- fight: you vs automatic opponent ---------- */
+var cv=$('ffCv'),x=cv.getContext('2d'),P,C,held={},raf,prev,end,ai=0;
+function man(px,col,name){return {x:px,hp:100,col:col,name:name,act:'',t:0}}
+function reset(){P=man(90,'#1E9E4A','You');C=man(270,'#E0382D','Computer');end='';held={}}
+function attack(a,b,k){if(end||a.t>0)return;a.act=k;a.t=k==='kick'?480:300;
+  if(Math.abs(a.x-b.x)<(k==='kick'?70:55)){var d=k==='kick'?11:7;if(b.act==='block')d=1;b.hp=Math.max(0,b.hp-d);b.hit=150;if(!b.hp)end=a===P?'You win!':'Computer wins!'}}
+function move(a,dx){a.x=Math.max(25,Math.min(335,a.x+dx));var o=a===P?C:P;if(Math.abs(a.x-o.x)<38)a.x=o.x+(a===P?-38:38)}
+function draw(a,dir){var X=a.x,reach=a.act==='punch'?36:0,leg=a.act==='kick'?38:0;
+  x.strokeStyle=a.hit>0?'#fff':a.col;x.fillStyle=x.strokeStyle;x.lineWidth=9;x.lineCap='round';
+  x.beginPath();x.arc(X,112,17,0,7);x.fill();x.beginPath();
+  x.moveTo(X,132);x.lineTo(X,180);x.moveTo(X,180);x.lineTo(X-14,222);x.moveTo(X,180);x.lineTo(X+dir*(14+leg),222-leg);
+  x.moveTo(X,142);x.lineTo(X+dir*(18+reach),a.act==='block'?112:reach?140:162);x.moveTo(X,142);x.lineTo(X-dir*16,165);x.stroke()}
+function bar(a,px){x.fillStyle='#3A2A00';x.font='bold 13px sans-serif';x.fillText(a.name,px,18);x.fillRect(px,26,150,12);x.fillStyle=a.col;x.fillRect(px,26,a.hp*1.5,12)}
+function frame(now){
+  var dt=Math.min(50,now-(prev||now));prev=now;
+  [P,C].forEach(function(a){a.hit-=dt;if(a.t>0){a.t-=dt;if(a.t<=0)a.act=''}});
+  if(!end){
+    if(held.block&&P.t<=0)P.act='block';else if(!held.block&&P.act==='block')P.act='';
+    if(P.act!=='block')move(P,((held.r?1:0)-(held.l?1:0))*dt*.14);
+    var gap=C.x-P.x;
+    if(gap>55){if(C.t<=0)move(C,-dt*.08)}
+    else{ai-=dt;if(ai<=0&&C.t<=0){var r=Math.random();ai=350+Math.random()*350;if(r<.4)attack(C,P,'punch');else if(r<.62)attack(C,P,'kick');else if(r<.8){C.act='block';C.t=450}else move(C,18)}}}
+  x.clearRect(0,0,360,260);x.fillStyle='#E0A81C';x.fillRect(0,225,360,35);bar(P,12);bar(C,198);draw(P,1);draw(C,-1);
+  if(end){x.fillStyle='#3A2A00';x.font='bold 28px sans-serif';x.textAlign='center';x.fillText(end,180,75);x.textAlign='left'}
+  raf=requestAnimationFrame(frame)}
+function stopF(){cancelAnimationFrame(raf);$('ffx').classList.remove('on')}
+$('fightBtn').addEventListener('click',function(){$('drawer').classList.remove('on');$('drOv').classList.remove('on');$('ffx').classList.add('on');reset();prev=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)});
+$('ffBack').addEventListener('click',stopF);
+Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){var k=b.dataset.f;
+  b.addEventListener('pointerdown',function(){if(k==='new')return reset();if(k==='punch'||k==='kick')return attack(P,C,k);held[k]=true});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(e){b.addEventListener(e,function(){held[k]=false})})});
+/* ---------- AI chat ---------- */
+var box=$('aiBox'),list=$('aiList'),inp=$('aiIn'),msgs=[],who=null,busy=false,session=0,abort;
+function bubble(role,text){var e=document.createElement('div');e.className='ai-m '+role;e.textContent=text;list.appendChild(e);list.scrollTop=list.scrollHeight;return e}
+setInterval(function(){var m=window.SDB&&SDB.me&&SDB.me()||null;$('aiFab').style.display=m?'block':'none';if(m===who)return;
+  who=m;var s=++session;if(abort)abort.abort();busy=false;$('aiSend').disabled=false;msgs=[];list.textContent='';inp.value='';box.classList.remove('on');if(!m)return;
+  SDB.chatLoad().then(function(l){if(s!==session)return;var first=list.firstChild;l.forEach(function(d){bubble(d.role,d.content);if(first)list.insertBefore(list.lastChild,first)});msgs=l.concat(msgs);list.scrollTop=list.scrollHeight}).catch(function(){if(s===session)bubble('assistant','Purani chat load nahi hui.')})},800);
+async function send(){
+  var text=inp.value.trim();if(!text||busy||!who)return;busy=true;$('aiSend').disabled=true;var s=session,out='',buf='',pend=false;inp.value='';inp.focus();
+  var mine={role:'user',content:text,ts:Date.now()};msgs.push(mine);bubble('user',text);SDB.chatAdd(mine).catch(function(){});
+  var el=bubble('assistant',''),dot=document.createElement('span');dot.className='ai-dot';dot.setAttribute('aria-label','Thinking');el.appendChild(dot);
+  function paint(){pend=false;if(s!==session)return;var low=list.scrollHeight-list.scrollTop-list.clientHeight<80;el.textContent=out;if(low){list.style.scrollBehavior='auto';list.scrollTop=list.scrollHeight;list.style.scrollBehavior=''}}
+  try{
+    abort=new AbortController();
+    var r=await fetch('/api/chat',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+await SDB.token()},body:JSON.stringify({messages:msgs.slice(-20).map(function(m){return {role:m.role,content:m.content}})})});
+    if(!r.ok)throw new Error(r.status===401?'Dobara login karo':'Error '+r.status);
+    var rd=r.body.getReader(),dec=new TextDecoder();
+    for(;;){var c=await rd.read();if(c.done||s!==session)break;buf+=dec.decode(c.value,{stream:true});var lines=buf.split('\n');buf=lines.pop();
+      for(var i=0;i<lines.length;i++){var l=lines[i];if(l.indexOf('data:')!==0)continue;var j;try{j=JSON.parse(l.slice(5))}catch(e){continue}
+        if(j.error)throw new Error(j.error);
+        var d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+        if(d){out+=d;if(!pend){pend=true;requestAnimationFrame(paint)}}}}
+    paint();
+    if(!out)throw new Error('Jawab nahi aaya');
+    if(s===session){var a={role:'assistant',content:out,ts:Date.now()};msgs.push(a);SDB.chatAdd(a).catch(function(){})}
+  }catch(e){if(s===session){el.textContent=(out?out+'\n\n':'')+'⚠ '+e.message+'. Dobara bhejo.'}}
+  if(s===session){busy=false;$('aiSend').disabled=false}}
+$('aiSend').addEventListener('click',send);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)send()});
+$('aiFab').addEventListener('click',function(){box.classList.add('on');list.scrollTop=list.scrollHeight});
+$('aiBack').addEventListener('click',function(){box.classList.remove('on')});
+$('logout').addEventListener('click',stopF);
+})();
+</script>
 <script type="module">
 const cfg={apiKey:"AIzaSyCZ21HkUGXWSn5dms0vuNKi5G5CuUJNKSs",authDomain:"shivamoil.firebaseapp.com",projectId:"shivamoil",storageBucket:"shivamoil.firebasestorage.app",messagingSenderId:"46145869015",appId:"1:46145869015:web:cf842f612f0b7768b7cc92",measurementId:"G-C8PSZNQMQ8"};
 const B="https://www.gstatic.com/firebasejs/10.12.2/";
@@ -1068,6 +1152,9 @@ async function load(){
   return{balance:snap.data().balance||0,orders:o.docs.map(d=>d.data()),pays:p.docs.map(d=>d.data())};
 }
 window.SDB={
+  async token(){await ready;return auth.currentUser.getIdToken()},
+  async chatLoad(){await ready;const q=await fs.getDocs(fs.query(fs.collection(db,"users",auth.currentUser.uid,"chats"),fs.orderBy("ts","desc"),fs.limit(100)));return q.docs.map(d=>d.data()).reverse()},
+  async chatAdd(m){await ready;return fs.addDoc(fs.collection(db,"users",auth.currentUser.uid,"chats"),m)},
   async saveGame(id,g){await ready;return fs.setDoc(fs.doc(db,"games",id),{...g,ts:Date.now()})},
   async games(){await ready;const q=await fs.getDocs(fs.query(fs.collection(db,"games"),fs.where("players","array-contains",this.me())));return q.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts)},
   async onUser(cb){await ready;au.onAuthStateChanged(auth,()=>cb(this.me()))},
