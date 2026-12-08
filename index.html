@@ -208,6 +208,7 @@ body{overflow-anchor:none}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;background:none;display:grid;place-items:center;padding:0}.eye svg{width:24px;height:24px}
 .err{min-height:22px;color:#E0382D;font-weight:700;font-size:14px;margin:6px 0 10px}
 .shake{animation:shk2 .4s}@keyframes shk2{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lg.chk .lgc{visibility:hidden}.lg.chk::after{content:"Loading…";position:absolute;top:50%;left:0;right:0;text-align:center;font-family:'Baloo 2';font-weight:700;font-size:20px;color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -321,7 +322,7 @@ body{overflow-anchor:none}
 <button class="mi" type="button" data-pg="help"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></span>Customer Support</button><button class="mi" type="button" data-pg="pw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span>Change Password</button><div class="who" id="who"></div><button class="mi" id="logout" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg></span>Logout</button></aside>
 <div class="pg" id="pg"><div class="pg-top"><button class="pgb" id="pgBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="pgTitle"></h3></div><div id="pgBody"></div></div>
 <div class="ov" id="insOv"><div class="box" role="alertdialog" aria-modal="true"><div class="warn"><b>!</b></div><h3 style="color:#F04438">Insufficient Balance</h3><p class="msg" id="insMsg"></p><button class="gold-btn" id="insAdd" type="button">Add Cash Now</button><button class="cn" id="insNo" type="button">Cancel</button></div></div>
-<div class="lg on" id="lg"><div class="lgc" id="lgc"><h1>SHIVAMDESI FRESH OIL</h1><div class="q2" id="lgq">Who are you?</div>
+<div class="lg on chk" id="lg"><div class="lgc" id="lgc"><h1>SHIVAMDESI FRESH OIL</h1><div class="q2" id="lgq">Who are you?</div>
 <div class="users"><button class="ub" type="button" data-u="Joel"><div class="av">J</div>Joel</button><button class="ub" type="button" data-u="Aman"><div class="av">A</div>Aman</button><button class="ub" type="button" data-u="Jyotirmoy"><div class="av">J</div>Jyotirmoy</button><button class="ub" type="button" data-u="Shivam"><div class="av">S</div>Shivam</button></div>
 <div class="pw"><div class="pwrow" id="pwrow"><input id="pwin" type="password" placeholder="Enter password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="eye" id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="err" id="lgerr"></div><button class="gold-btn" id="lggo" type="button">Login</button><button class="cn" id="lgback" type="button">Not you? Go back</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -609,7 +610,8 @@ body{overflow-anchor:none}
   drOv.addEventListener('click',function(){menu(false)});
   var UP='<svg viewBox="0 0 24 24" fill="none" stroke="#1E9E4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg>',DN='<svg viewBox="0 0 24 24" fill="none" stroke="#E0382D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 13l6 6 6-6"/></svg>';
   function empty(a,b){return '<div class="empty"><b>'+a+'</b>'+b+'</div>'}
-  function openPg(k){
+  var pgKey=null;
+  function openPg(k,again){pgKey=k;
     var h='';
     if(k==='orders'){pgTitle.textContent='Orders History';
       h=orders.length?orders.map(function(o,ix){return '<div class="li"><div class="lr"><b>#'+o.bn+'</b><span class="pd">PAID</span></div><div class="ls">'+fdate(o.ts)+'</div>'+o.items.map(function(x){return '<div class="od"><div><b>'+x.n+'</b><small>Qty '+x.q+' × ₹'+x.p+'</small></div><span>₹'+(x.q*x.p)+'</span></div>'}).join('')+'<div class="lr tt"><span>Total ('+o.c+(o.c===1?' item':' items')+')</span><span>₹'+o.t+'</span></div><div class="ls" style="margin:6px 0 0">Paid from wallet · Shivam will deliver it to you.</div><button class="gold-btn dlo" type="button" data-i="'+ix+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download Bill</button></div>'}).join(''):empty('No orders yet','Your orders will show up here.')}
@@ -619,7 +621,7 @@ body{overflow-anchor:none}
       h='<div class="help"><p style="margin-top:14px">Use at least 8 characters with a capital letter, small letter, number and symbol.</p><div class="pwrow"><input id="pwO" type="password" placeholder="Current password" autocomplete="off"></div><div class="pwrow"><input id="pwN" type="password" placeholder="New password" autocomplete="off"></div><div class="pwrow"><input id="pwN2" type="password" placeholder="Confirm new password" autocomplete="off"></div><div class="err" id="pwMsg"></div><button class="gold-btn" id="pwGo" type="button">Change Password</button></div>'}
     else{pgTitle.textContent='Customer Support';
       h='<div class="help"><div class="hi">'+document.querySelector('.mi[data-pg="help"] svg').outerHTML+'</div><h3>Need help?</h3><p>Shivam is here for you. Call or message about any order or payment.</p><p style="font-weight:700;font-size:18px;margin-top:-8px">+91 91632 94418</p><button class="gold-btn" id="hCall" type="button">Call Shivam</button><button class="gold-btn wa" id="hWa" type="button">WhatsApp Shivam</button></div>'}
-    pgBody.innerHTML=h;pg.scrollTop=0;menu(false);pg.classList.add('on');
+    pgBody.innerHTML=h;if(!again){pg.scrollTop=0;menu(false);pg.classList.add('on')}
     Array.prototype.forEach.call(pgBody.querySelectorAll('.dlo'),function(b){b.addEventListener('click',function(){saveBill(orders[+b.dataset.i])})});
     var pb=document.getElementById('pwGo');
     if(pb)pb.addEventListener('click',function(){
@@ -633,11 +635,12 @@ body{overflow-anchor:none}
       .catch(function(e){m.textContent=errMsg(e)}).then(function(){pb.disabled=false;pb.textContent='Change Password'})});
     var c=document.getElementById('hCall'),w=document.getElementById('hWa');
     if(c)c.addEventListener('click',function(){if(!SUPPORT_PHONE)return toast('Support number not added yet');location.href='tel:+'+SUPPORT_PHONE});
-    if(w)w.addEventListener('click',function(){if(!SUPPORT_PHONE)return toast('Support number not added yet');location.href='https://wa.me/'+SUPPORT_PHONE})}
+    if(w)w.addEventListener('click',function(){if(!SUPPORT_PHONE)return toast('Support number not added yet');location.href='https://wa.me/'+SUPPORT_PHONE});
+    if(!again&&(k==='orders'||k==='pays')&&window.SDB)SDB.refresh().then(function(d){orders=d.orders;pays=d.pays;if(pgKey===k&&pg.classList.contains('on'))openPg(k,true)}).catch(function(){})}
   Array.prototype.forEach.call(drw.querySelectorAll('.mi'),function(b){b.addEventListener('click',function(){openPg(b.dataset.pg)})});
   document.getElementById('pgBack').addEventListener('click',function(){pg.classList.remove('on')});
   /* ===== login (Firebase) ===== */
-  var me=null,pick=null,lgBusy=false;
+  var me=null,pick=null,lgBusy=false,NAMES=['Joel','Aman','Jyotirmoy','Shivam'];
   var lg=document.getElementById('lg'),lgc=document.getElementById('lgc'),pwin=document.getElementById('pwin'),lgerr=document.getElementById('lgerr');
   function errMsg(e){var c=(e&&e.code)||'',m=e&&e.message;
     if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Wrong password. Try again.';
@@ -645,7 +648,8 @@ body{overflow-anchor:none}
     if(c==='auth/network-request-failed'||m==='offline')return 'No internet. Check your connection.';
     if(c==='permission-denied')return 'No permission. Database rules need to be set.';
     if(m==='insufficient')return 'Insufficient balance.';
-    return 'Something went wrong. Try again.'}
+    if(c==='auth/weak-password')return 'Password is too weak.';
+    return 'Something went wrong ('+(c||m||'unknown')+'). Try again.'}
   function setUser(n,d){me=n;balance=d.balance;orders=d.orders;pays=d.pays;items={};render();from=balance;balEl.textContent=inr(balance);fitBal();document.getElementById('who').textContent='Logged in as '+n}
   function choose(n){pick=n;pwin.value='';lgerr.textContent='';lgc.classList.toggle('sel',!!n);document.getElementById('lgq').textContent=n?'Hi, '+n+'!':'Who are you?'}
   Array.prototype.forEach.call(lg.querySelectorAll('.ub'),function(b){b.addEventListener('click',function(){choose(b.dataset.u);setTimeout(function(){pwin.focus()},60)})});
@@ -664,6 +668,10 @@ body{overflow-anchor:none}
     try{window.SDB&&SDB.logout()}catch(e){}
     me=null;items={};render();menu(false);pg.classList.remove('on');insOv.classList.remove('on');rc.classList.remove('on');cs.classList.remove('on');st='off';
     balance=0;orders=[];pays=[];from=0;balEl.textContent=inr(0);fitBal();choose(null);lg.classList.add('on');lg.scrollTop=0});
+  window.addEventListener('load',function(){
+    function done(){lg.classList.remove('chk')}
+    if(!window.SDB){done();return}
+    SDB.restore().then(function(r){if(r){var nm=NAMES.filter(function(x){return x.toLowerCase()===r.name})[0]||r.name;lg.classList.remove('on');setUser(nm,r.data)}done()}).catch(done)});
   window.addEventListener('resize',function(){DM=null;if(st!=='off')place()});
 })();
 </script>
@@ -674,7 +682,7 @@ let au,fs,auth,db;
 const ready=(async()=>{
   const app=await import(B+"firebase-app.js");au=await import(B+"firebase-auth.js");fs=await import(B+"firebase-firestore.js");
   const a=app.initializeApp(cfg);auth=au.getAuth(a);
-  await au.setPersistence(auth,au.inMemoryPersistence); /* login is never stored on the phone/browser */
+  await au.setPersistence(auth,au.browserLocalPersistence); /* stay logged in after refresh until Logout */
   db=fs.getFirestore(a); /* default cache = memory only */
 })();
 const email=n=>n.toLowerCase()+"@shivamoil.app";
@@ -689,9 +697,11 @@ async function load(){
 }
 window.SDB={
   async login(name,pw){await ready;await au.signInWithEmailAndPassword(auth,email(name),pw);return load()},
+  async restore(){await ready;const u=await new Promise(r=>{const un=au.onAuthStateChanged(auth,x=>{un();r(x)})});if(!u)return null;return{name:u.email.split("@")[0],data:await load()}},
+  async refresh(){await ready;return load()},
   async logout(){await ready;await au.signOut(auth)},
   async changePw(oldp,newp){await ready;const u=auth.currentUser;
-    await au.reauthenticateWithCredential(u,au.EmailAuthProvider.credential(u.email,oldp));await au.updatePassword(u,newp)},
+    await au.signInWithEmailAndPassword(auth,u.email,oldp);await au.updatePassword(auth.currentUser,newp)},
   async addCash(n,card){await ready;const ur=uref(),uid=auth.currentUser.uid;
     return fs.runTransaction(db,async tx=>{const s=await tx.get(ur),nb=(s.data().balance||0)+n;
       tx.update(ur,{balance:nb});tx.set(fs.doc(fs.collection(db,"users",uid,"payments")),{k:"in",amt:n,card,ts:Date.now()});return nb})},
