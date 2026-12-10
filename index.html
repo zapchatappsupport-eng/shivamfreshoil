@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>SHIVAMDESI FRESH OIL</title>
-<meta name="claude:search" content="Mobile online store for SHIVAMDESI Fresh Oil, a desi golden yellow and white shop selling Fortune sunflower oil in small, medium and big packs for 30, 60 and 100 rupees. Tap Add to Cart to place an order instantly with no address. Starts with a Firebase-backed Who are you? login for Joel, Aman, Jyotirmoy and Shivam. Has a hamburger menu (Orders History, Payment History, Customer Support), an insufficient-balance warning at checkout, and a wallet bar with Add Cash: tap it to pick one of three unlimited Ghop Ghop cards (Gold, Diamond, Ruby), enter an amount on a keypad and add cash with no PIN. Also has a Meet Shivam trust section.">
+<meta name="claude:search" content="Mobile online store for SHIVAMDESI Fresh Oil, a desi golden yellow and white shop selling Fortune sunflower oil in small, medium and big packs for 30, 60 and 100 rupees. Tap Add to Cart to place an order instantly with no address. Starts with a Firebase-backed login screen with Continue with Google and email login. Has a hamburger menu (Orders History, Payment History, Customer Support), an insufficient-balance warning at checkout, and a wallet bar with Add Cash: tap it to pick one of three unlimited Ghop Ghop cards (Gold, Diamond, Ruby), enter an amount on a keypad and add cash with no PIN. Also has a Meet Shivam trust section.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#F5B700">
@@ -199,11 +199,8 @@ body{overflow-anchor:none}
 .who{margin-top:auto;text-align:center;font-weight:700;color:#7a5d00;font-size:14px}
 .lg{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;overflow-y:auto;background:linear-gradient(180deg,#FFE48A,#FFFBEA 65%);padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}.lg.on{display:flex}
 .lgc{width:100%;max-width:380px;margin:auto 0;text-align:center}.lgc h1{margin:0;font-size:24px;color:var(--gold2)}
-.lgc .q2{font-family:'Baloo 2';font-size:30px;font-weight:800;margin:16px 0 14px}
-.users{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ub{padding:14px 8px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:19px;font-weight:700;color:var(--ink)}.ub:active{transform:translateY(3px);box-shadow:none}
-.ub .av{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(180deg,#FFD94D,var(--gold));display:grid;place-items:center;font-size:27px;font-weight:800}
-.pw{display:none}.lgc.sel .users{display:none}.lgc.sel .pw{display:block}
+.lgc .q2{font-family:'Baloo 2';font-size:28px;font-weight:800;margin:16px 0 14px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:18px;font-weight:700;color:var(--ink)}.gbtn:active{transform:translateY(3px);box-shadow:none}.gbtn:disabled{opacity:.45}.gbtn svg{width:22px;height:22px}.or{display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:#7a5d00;font-weight:700;font-size:14px}.or::before,.or::after{content:'';flex:1;height:2px;background:var(--line);border-radius:2px}.lgin{width:100%;padding:14px 16px;margin:6px 0;border-radius:14px;border:2px solid var(--gold);font-size:18px;background:#fff;color:var(--ink);font-family:'Hind',sans-serif;outline:none;-webkit-user-select:text;user-select:text}
 .pwrow{position:relative;margin:6px 0 4px}.pwrow input{width:100%;padding:14px 50px 14px 16px;border-radius:14px;border:2px solid var(--gold);font-size:18px;background:#fff;color:var(--ink);font-family:'Hind',sans-serif;outline:none;-webkit-user-select:text;user-select:text}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;background:none;display:grid;place-items:center;padding:0}.eye svg{width:24px;height:24px}
 .err{min-height:22px;color:#E0382D;font-weight:700;font-size:14px;margin:6px 0 10px}
@@ -320,12 +317,15 @@ body{overflow-anchor:none}
 <aside class="drawer" id="drawer" aria-label="Menu"><h3>Menu</h3>
 <button class="mi" id="chessBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="#3A2A00"><path d="M10 2h4v2h2l-2 4 3 3-3 2 2 6H8l2-6-3-2 3-3-2-4h2zM6 20h12v2H6z"/></svg></span>Play Chess</button><button class="mi" id="histBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Game History</button><button class="mi" id="tttBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>Tic Tac Toe</button><button class="mi" type="button" data-pg="orders"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Orders History</button>
 <button class="mi" type="button" data-pg="pays"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15.5h2"/></svg></span>Payment History</button>
-<button class="mi" type="button" data-pg="help"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></span>Customer Support</button><button class="mi" type="button" data-pg="pw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span>Change Password</button><div class="who" id="who"></div><button class="mi" id="logout" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg></span>Logout</button></aside>
+<button class="mi" type="button" data-pg="help"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></span>Customer Support</button><button class="mi" id="pwItem" type="button" data-pg="pw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span>Change Password</button><button class="mi" id="lkg" type="button" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>Link Google account</button><div class="who" id="who"></div><button class="mi" id="logout" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg></span>Logout</button></aside>
 <div class="pg" id="pg"><div class="pg-top"><button class="pgb" id="pgBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="pgTitle"></h3></div><div id="pgBody"></div></div>
 <div class="ov" id="insOv"><div class="box" role="alertdialog" aria-modal="true"><div class="warn"><b>!</b></div><h3 style="color:#F04438">Insufficient Balance</h3><p class="msg" id="insMsg"></p><button class="gold-btn" id="insAdd" type="button">Add Cash Now</button><button class="cn" id="insNo" type="button">Cancel</button></div></div>
-<div class="lg on chk" id="lg"><div class="lgc" id="lgc"><h1>SHIVAMDESI FRESH OIL</h1><div class="q2" id="lgq">Who are you?</div>
-<div class="users"><button class="ub" type="button" data-u="Joel"><div class="av">J</div>Joel</button><button class="ub" type="button" data-u="Aman"><div class="av">A</div>Aman</button><button class="ub" type="button" data-u="Jyotirmoy"><div class="av">J</div>Jyotirmoy</button><button class="ub" type="button" data-u="Shivam"><div class="av">S</div>Shivam</button></div>
-<div class="pw"><div class="pwrow" id="pwrow"><input id="pwin" type="password" placeholder="Enter password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="eye" id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="err" id="lgerr"></div><button class="gold-btn" id="lggo" type="button">Login</button><button class="cn" id="lgback" type="button">Not you? Go back</button></div></div></div>
+<div class="lg on chk" id="lg"><div class="lgc" id="lgc"><h1>SHIVAMDESI FRESH OIL</h1><div class="q2" id="lgq">Login</div>
+<button class="gbtn" id="gbtn" type="button"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<div class="or">or use email</div>
+<input class="lgin" id="emin" type="text" inputmode="email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false">
+<div class="pwrow" id="pwrow"><input class="lgin" style="padding-right:50px;margin:6px 0" id="pwin" type="password" placeholder="Password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button class="eye" id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="err" id="lgerr"></div><button class="gold-btn" id="lggo" type="button">Login</button><button class="cn" id="lgmode" type="button">New here? Create account</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -641,40 +641,58 @@ body{overflow-anchor:none}
     if(!again&&(k==='orders'||k==='pays')&&window.SDB)SDB.refresh().then(function(d){orders=d.orders;pays=d.pays;if(pgKey===k&&pg.classList.contains('on'))openPg(k,true)}).catch(function(){})}
   Array.prototype.forEach.call(drw.querySelectorAll('.mi[data-pg]'),function(b){b.addEventListener('click',function(){openPg(b.dataset.pg)})});
   document.getElementById('pgBack').addEventListener('click',function(){pg.classList.remove('on')});
-  /* ===== login (Firebase) ===== */
-  var me=null,pick=null,lgBusy=false,NAMES=['Joel','Aman','Jyotirmoy','Shivam'];
-  var lg=document.getElementById('lg'),lgc=document.getElementById('lgc'),pwin=document.getElementById('pwin'),lgerr=document.getElementById('lgerr');
+  /* ===== login (Firebase: Google + email) ===== */
+  var me=null,lgBusy=false,signup=false,NAMES=['Joel','Aman','Jyotirmoy','Shivam'];
+  var lg=document.getElementById('lg'),lgc=document.getElementById('lgc'),pwin=document.getElementById('pwin'),emin=document.getElementById('emin'),lgerr=document.getElementById('lgerr'),lggo=document.getElementById('lggo'),gbtn=document.getElementById('gbtn'),lkg=document.getElementById('lkg');
   function errMsg(e){var c=(e&&e.code)||'',m=e&&e.message;
-    if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Wrong password. Try again.';
+    if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Wrong email or password. Try again.';
+    if(c==='auth/invalid-email')return 'Enter a valid email.';
+    if(c==='auth/email-already-in-use')return 'This email already has an account. Use Login.';
     if(c==='auth/too-many-requests')return 'Too many tries. Wait a few minutes.';
     if(c==='auth/network-request-failed'||m==='offline')return 'No internet. Check your connection.';
+    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return '';
+    if(c==='auth/unauthorized-domain')return 'This website is not allowed for Google login yet. Add it in Firebase > Authentication > Settings > Authorized domains.';
+    if(c==='auth/operation-not-allowed')return 'This login is not turned on in Firebase yet (Authentication > Sign-in method).';
+    if(c==='auth/credential-already-in-use'||c==='auth/email-already-in-use')return 'That Google account is already used by another account.';
     if(c==='permission-denied')return 'No permission. Database rules need to be set.';
     if(m==='insufficient')return 'Insufficient balance.';
-    if(c==='auth/weak-password')return 'Password is too weak.';
+    if(c==='auth/weak-password')return 'Password is too weak (use 6+ characters).';
     return 'Something went wrong ('+(c||m||'unknown')+'). Try again.'}
-  function setUser(n,d){me=n;balance=d.balance;orders=d.orders;pays=d.pays;items={};render();from=balance;balEl.textContent=inr(balance);fitBal();document.getElementById('who').textContent='Logged in as '+n}
-  function choose(n){pick=n;pwin.value='';lgerr.textContent='';lgc.classList.toggle('sel',!!n);document.getElementById('lgq').textContent=n?'Hi, '+n+'!':'Who are you?'}
-  Array.prototype.forEach.call(lg.querySelectorAll('.ub'),function(b){b.addEventListener('click',function(){choose(b.dataset.u);setTimeout(function(){pwin.focus()},60)})});
-  document.getElementById('lgback').addEventListener('click',function(){choose(null)});
+  function disp(r){var nm=NAMES.filter(function(x){return x.toLowerCase()===r.name})[0];return nm||r.label||r.name}
+  function setUser(n,d){me=n;balance=d.balance;orders=d.orders;pays=d.pays;items={};render();from=balance;balEl.textContent=inr(balance);fitBal();document.getElementById('who').textContent='Logged in as '+n;
+    try{lkg.style.display=SDB.hasGoogle()?'none':'';document.getElementById('pwItem').style.display=SDB.hasPw()?'':'none'}catch(e){}}
+  function setMode(su){signup=su;lgerr.textContent='';document.getElementById('lgq').textContent=su?'Create account':'Login';lggo.textContent=su?'Create account':'Login';document.getElementById('lgmode').textContent=su?'Already have an account? Login':'New here? Create account';pwin.autocomplete=su?'new-password':'current-password'}
+  function shake(){var r=document.getElementById('pwrow');r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}
+  function enter(r){lg.classList.remove('on');pwin.type='password';pwin.value='';emin.value='';setUser(disp(r),r.data);setMode(false);window.scrollTo(0,0)}
+  function guard(p){return window.SDB?Promise.race([p,new Promise(function(_,no){setTimeout(function(){no({message:'offline'})},20000)})]):Promise.reject({message:'offline'})}
   document.getElementById('eye').addEventListener('click',function(){pwin.type=pwin.type==='password'?'text':'password'});
+  document.getElementById('lgmode').addEventListener('click',function(){setMode(!signup)});
   function tryLogin(){
-    if(!pick||lgBusy)return;if(!pwin.value){lgerr.textContent='Enter your password.';return}
-    lgBusy=true;var g=document.getElementById('lggo'),who=pick;g.disabled=true;g.textContent='Logging in…';lgerr.textContent='';
-    (window.SDB?Promise.race([SDB.login(who,pwin.value),new Promise(function(_,no){setTimeout(function(){no({message:'offline'})},15000)})]):Promise.reject({message:'offline'})).then(function(d){
-      lg.classList.remove('on');pwin.type='password';setUser(who,d);choose(null);window.scrollTo(0,0)
-    }).catch(function(e){pwin.value='';var r=document.getElementById('pwrow');r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');lgerr.textContent=errMsg(e)
-    }).then(function(){lgBusy=false;g.disabled=false;g.textContent='Login'})}
-  document.getElementById('lggo').addEventListener('click',tryLogin);
+    if(lgBusy)return;var em=emin.value.trim();
+    if(!em){lgerr.textContent='Enter your email.';return}
+    if(!pwin.value){lgerr.textContent='Enter your password.';return}
+    lgBusy=true;lggo.disabled=true;gbtn.disabled=true;var t=lggo.textContent;lggo.textContent=signup?'Creating…':'Logging in…';lgerr.textContent='';
+    guard(signup?SDB.signup(em,pwin.value):SDB.login(em,pwin.value)).then(enter).catch(function(e){pwin.value='';shake();lgerr.textContent=errMsg(e)
+    }).then(function(){lgBusy=false;lggo.disabled=false;gbtn.disabled=false;lggo.textContent=t})}
+  lggo.addEventListener('click',tryLogin);
   pwin.addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
+  emin.addEventListener('keydown',function(e){if(e.key==='Enter')pwin.focus()});
+  gbtn.addEventListener('click',function(){
+    if(lgBusy)return;lgBusy=true;lggo.disabled=true;gbtn.disabled=true;lgerr.textContent='';
+    guard(SDB.google()).then(function(r){if(r)enter(r)}).catch(function(e){lgerr.textContent=errMsg(e)
+    }).then(function(){lgBusy=false;lggo.disabled=false;gbtn.disabled=false})});
+  lkg.addEventListener('click',function(){
+    if(!window.SDB)return toast('No internet');
+    SDB.linkGoogle().then(function(){lkg.style.display='none';toast('Google linked ✓ You can now login with Google too')}).catch(function(e){var m=errMsg(e);if(m)toast(m)})});
   document.getElementById('logout').addEventListener('click',function(){
     try{window.SDB&&SDB.logout()}catch(e){}
     me=null;items={};render();menu(false);pg.classList.remove('on');insOv.classList.remove('on');rc.classList.remove('on');cs.classList.remove('on');st='off';
-    balance=0;orders=[];pays=[];from=0;balEl.textContent=inr(0);fitBal();choose(null);lg.classList.add('on');lg.scrollTop=0});
+    balance=0;orders=[];pays=[];from=0;balEl.textContent=inr(0);fitBal();pwin.value='';emin.value='';setMode(false);lg.classList.add('on');lg.scrollTop=0});
   setTimeout(function(){lg.classList.remove('chk')},3500);
   window.addEventListener('load',function(){
     function done(){lg.classList.remove('chk')}
     if(!window.SDB){done();return}
-    SDB.restore().then(function(r){if(r){var nm=NAMES.filter(function(x){return x.toLowerCase()===r.name})[0]||r.name;lg.classList.remove('on');setUser(nm,r.data)}done()}).catch(done)});
+    SDB.restore().then(function(r){if(r){lg.classList.remove('on');setUser(disp(r),r.data)}done()}).catch(done)});
   window.addEventListener('resize',function(){DM=null;if(st!=='off')place()});
 })();
 </script>
@@ -1325,12 +1343,16 @@ const ready=(async()=>{
   await Promise.race([au.setPersistence(auth,au.browserLocalPersistence).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]); /* stay logged in after refresh until Logout */
   db=fs.getFirestore(a); /* default cache = memory only */
 })();
-const email=n=>n.toLowerCase()+"@shivamoil.app";
+const LEG="@shivamoil.app";
+/* old accounts (joel/aman/jyotirmoy/shivam) keep their @shivamoil.app login, so their data (same uid) stays safe. Typing just "joel" still works. */
+const email=n=>{n=n.trim().toLowerCase();return n.includes("@")?n:n+LEG};
+const nm=u=>u.email&&u.email.endsWith(LEG)?u.email.split("@")[0]:(u.email||u.uid).toLowerCase();
+const lab=u=>u.email&&u.email.endsWith(LEG)?u.email.split("@")[0]:(u.displayName||u.email||"User");
 const uref=()=>fs.doc(db,"users",auth.currentUser.uid);
 async function load(){
   const u=auth.currentUser.uid,ur=uref();
   let snap=await fs.getDoc(ur);
-  if(!snap.exists()){await fs.setDoc(ur,{name:auth.currentUser.email.split("@")[0],balance:0});snap=await fs.getDoc(ur)}
+  if(!snap.exists()){await fs.setDoc(ur,{name:lab(auth.currentUser),balance:0});snap=await fs.getDoc(ur)}
   const q=n=>fs.getDocs(fs.query(fs.collection(db,"users",u,n),fs.orderBy("ts","desc"),fs.limit(100)));
   const [o,p]=await Promise.all([q("orders"),q("payments")]);
   return{balance:snap.data().balance||0,orders:o.docs.map(d=>d.data()),pays:p.docs.map(d=>d.data())};
@@ -1355,7 +1377,9 @@ window.SDB={
     return fs.runTransaction(db,async t=>{const d=(await t.get(r)).data();
       const over=!d.b.includes("-")||["012","345","678","036","147","258","048","246"].some(l=>d.b[l[0]]!=="-"&&d.b[l[0]]===d.b[l[1]]&&d.b[l[1]]===d.b[l[2]]);
       if(over)t.update(r,{b:"---------",m:"",game:Date.now(),turn:"x",x:d.players.find(n=>n!==d.x)})})},
-  me(){return auth&&auth.currentUser?auth.currentUser.email.split("@")[0]:null},
+  me(){return auth&&auth.currentUser?nm(auth.currentUser):null},
+  hasPw(){const u=auth&&auth.currentUser;return !!u&&u.providerData.some(p=>p.providerId==="password")},
+  hasGoogle(){const u=auth&&auth.currentUser;return !!u&&u.providerData.some(p=>p.providerId==="google.com")},
   async chessWatch(cb,err){await ready;return fs.onSnapshot(fs.query(fs.collection(db,"chess"),fs.where("players","array-contains",this.me())),q=>cb(q.docs.map(d=>({...d.data(),id:d.id}))),err)},
   async chessInvite(o,tc){await ready;const m=this.me(),r=fs.doc(db,"chess",[m,o].sort().join("_")),white=Math.random()<.5;
     return fs.runTransaction(db,async t=>{const s=await t.get(r);if(s.exists()&&(s.data().status==="live"||s.data().status==="invite"))return;
@@ -1366,8 +1390,15 @@ window.SDB={
     return fs.runTransaction(db,async t=>{const d=(await t.get(r)).data();if(d.status!=="live"||d.moves.length!==n)throw new Error("stale");
       const c=n%2?"b":"w",now=Date.now(),left={...(d.left||{w:0,b:0})};if(d.tc&&n>1)left[c]=Math.max(0,left[c]-(now-d.last));
       t.update(r,{moves:[...d.moves,mv],status:result?"over":"live",result,left,last:now,ct:[...(d.ct||[]),left[c]]})})},
-  async login(name,pw){await ready;await au.signInWithEmailAndPassword(auth,email(name),pw);return load()},
-  async restore(){await ready;const u=await new Promise(r=>{const un=au.onAuthStateChanged(auth,x=>{un();r(x)})});if(!u)return null;return{name:u.email.split("@")[0],data:await load()}},
+  async login(name,pw){await ready;await au.signInWithEmailAndPassword(auth,email(name),pw);return{name:nm(auth.currentUser),label:lab(auth.currentUser),data:await load()}},
+  async signup(name,pw){await ready;await au.createUserWithEmailAndPassword(auth,email(name),pw);return{name:nm(auth.currentUser),label:lab(auth.currentUser),data:await load()}},
+  async google(){await ready;const pr=new au.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});
+    try{await au.signInWithPopup(auth,pr)}catch(e){
+      if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){await au.signInWithRedirect(auth,pr);return null}
+      throw e}
+    return{name:nm(auth.currentUser),label:lab(auth.currentUser),data:await load()}},
+  async linkGoogle(){await ready;const pr=new au.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});await au.linkWithPopup(auth.currentUser,pr)},
+  async restore(){await ready;const u=await new Promise(r=>{const un=au.onAuthStateChanged(auth,x=>{un();r(x)})});if(!u)return null;return{name:nm(u),label:lab(u),data:await load()}},
   async refresh(){await ready;return load()},
   async logout(){await ready;await au.signOut(auth)},
   async changePw(oldp,newp){await ready;const u=auth.currentUser;
